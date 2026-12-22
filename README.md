@@ -8,7 +8,7 @@ directions.
 
 > **Background:** this scanner is my own clean-room reimplementation of
 > momentum / technical-signal research I first explored during a quantitative
-> trading internship in 2022. It is built from scratch on public market data,
+> trading internship in 2023. It is built from scratch on public market data,
 > with **no proprietary code, data, or strategy**, as a way to re-learn the
 > concepts and demonstrate them end to end. See [Background & what I learned](#background--what-i-learned).
 
@@ -65,7 +65,7 @@ is one function and one dict entry, with zero edits elsewhere.**
 
 ## Background & what I learned
 
-The idea for this scanner grew out of a quantitative trading internship in 2022,
+The idea for this scanner grew out of a quantitative trading internship in 2023,
 where I first researched momentum / trend-following strategies built on technical
 indicators. **Everything here is my own from-scratch rebuild on public data.** It
 reproduces the *method* I learned, not any employer's code, data, or strategy.
@@ -81,7 +81,7 @@ define universe  →  compute indicators (RSI / MACD)  →  generate long/short 
 
 1. **The thesis and the data disagreed.** The strategy was *designed* as
    trend-following momentum (buy strength, sell weakness), yet when I grid-searched
-   combinations in 2022, the best-ranked results often came from **RSI, a
+   combinations in 2023, the best-ranked results often came from **RSI, a
    mean-reverting, counter-trend indicator.** This rebuild, on a different public
    universe, did *not* reproduce that: MACD holds the top four spots and every RSI
    book has a negative Sharpe. Both results say the same thing: no indicator is
@@ -96,7 +96,7 @@ define universe  →  compute indicators (RSI / MACD)  →  generate long/short 
 
 ## What I changed in the refactor
 
-| Problem in the 2022 version | Fix |
+| Problem in the 2023 version | Fix |
 |---|---|
 | **Wouldn't run.** `main.py` imported `from strategies`/`from backtester` (wrong names) and built strategies with `asset=None`, crashing on construction | One notebook that runs top to bottom from a cached CSV |
 | **Lookahead bias.** Entered a trade at the *same* close that generated the signal | One-bar execution lag: `executed = detected.shift(1)` |
